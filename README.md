@@ -1,4 +1,4 @@
-# Electric Kettle Simulator
+# The Impatient Kettle
 
 Open `index.html` in a web browser (double-click it). No installation, build, or internet connection is needed. Keep `styles.css` and `script.js` beside it.
 
@@ -22,3 +22,7 @@ State transitions: `empty → ready → heating → boiled`. Stop changes `heati
 5. Reach 100°C: heating stops automatically and state becomes `boiled`.
 6. Start after boiling: “Replace the water to start a new cycle.” Replace water and Start again.
 7. Stop when not heating: nothing changes.
+
+## Impatient and quiet feedback
+
+The first Start begins a heating run and resets `extraStartClicks` to zero. Repeated Start clicks increment the count without touching the timer. At three extra clicks, the kettle says “I heard you the first time!” Quiet Mode immediately replaces this feedback with gentle animated dots and a calm status; temperature stays visible. At 100°C it says “Ready when you are.” Stop/resume begins a new heating run with a fresh click count. Quiet Mode preserves the count when toggled; switching it off restores the appropriate message.
