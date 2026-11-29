@@ -25,4 +25,5 @@ State transitions: `empty → ready → heating → boiled`. Stop changes `heati
 
 ## Impatient and quiet feedback
 
-The first Start begins a heating run and resets `extraStartClicks` to zero. Repeated Start clicks increment the count without touching the timer. At three extra clicks, the kettle says “I heard you the first time!” Quiet Mode immediately replaces this feedback with gentle animated dots and a calm status; temperature stays visible. At 100°C it says “Ready when you are.” Stop/resume begins a new heating run with a fresh click count. Quiet Mode preserves the count when toggled; switching it off restores the appropriate message.
+The first Start begins a heating run and resets `extraStartClicks` to zero. Repeated Start clicks increment the count without touching the timer. At three extra clicks, the kettle says “I heard you the first time!” Quiet Mode immediately replaces this feedback with a temperature-based progress bar and “Warming quietly…”; temperature stays visible. Progress is `(temperature - 20) / 80 * 100`, so 60°C is 50%. The bar updates even while hidden and smoothly fills after each temperature change. At 100°C it says “Ready when you are.” Stop/resume begins a new heating run with a fresh click count. Quiet Mode preserves the count when toggled; switching it off restores the appropriate message.
+
