@@ -43,11 +43,10 @@ footer > span:last-child { margin-left: auto; }
 .quiet-toggle { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 16px; margin-bottom: 18px; cursor: pointer; }
 .quiet-toggle input { width: 20px; height: 20px; accent-color: #354e45; }
 .quiet-toggle span { font-size: 14px; color: #627268; }
-.quiet-progress { display: flex; justify-content: center; gap: 8px; height: 22px; margin-bottom: 16px; }
+.quiet-progress { margin-bottom: 20px; }
 .quiet-progress[hidden] { display: none; }
-.quiet-progress span { width: 9px; height: 9px; border-radius: 50%; background: #72a49a; animation: gentle-pulse 1.8s ease-in-out infinite; }
-.quiet-progress span:nth-child(2) { animation-delay: .3s; }
-.quiet-progress span:nth-child(3) { animation-delay: .6s; }
-@keyframes gentle-pulse { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+.quiet-progress-label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 10px; color: #354e45; }
+.quiet-track { height: 12px; background: #e7eee9; border-radius: 8px; overflow: hidden; }
+#quiet-fill { height: 100%; width: 0%; background: #62988a; border-radius: inherit; transition: width .8s ease-in-out; }
 [data-state="heating"][data-quiet="true"] .heating-indicator { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .quiet-progress span { animation: none; } }
+
