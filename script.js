@@ -17,6 +17,9 @@ const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
 const quietModeCheckbox = document.querySelector("#quiet-mode");
 const quietProgress = document.querySelector("#quiet-progress");
+const quietMeter = document.querySelector("#quiet-meter");
+const quietFill = document.querySelector("#quiet-fill");
+const quietPercent = document.querySelector("#quiet-percent");
 
 // Update the visible feedback from the variables after each change.
 function updateDisplay(message) {
@@ -26,7 +29,7 @@ function updateDisplay(message) {
   // Heating feedback is derived each time, so timer ticks cannot erase it.
   if (state === "heating") {
     if (quietMode) {
-      message = "Quietly warming up.";
+      message = "Warming quietly…";
     } else if (extraStartClicks >= 3) {
       message = "I heard you the first time!";
     } else {
@@ -34,10 +37,17 @@ function updateDisplay(message) {
     }
   }
   statusMessage.textContent = message;
+  // Both bars use actual temperature: 20°C is 0%, and 100°C is 100%.
+  // Update even while hidden, so switching Quiet Mode on shows current progress.
+  const progress = ((temperature - 20) / 80) * 100;
+  quietFill.style.width = progress + "%";
+  quietMeter.setAttribute("aria-valuenow", progress);
+  quietMeter.setAttribute("aria-valuetext", temperature + "°C, " + progress + "% of warming complete");
+  quietPercent.textContent = Math.round(progress) + "%";
   quietProgress.hidden = !(state === "heating" && quietMode);
   simulator.dataset.quiet = quietMode;
   temperatureMeter.setAttribute("aria-valuenow", temperature);
-  temperatureFill.style.width = ((temperature - 20) / 80) * 100 + "%";
+  temperatureFill.style.width = progress + "%";
   addWaterButton.disabled = state === "heating";
 }
 
@@ -119,3 +129,4 @@ quietModeCheckbox.addEventListener("change", function () {
   quietMode = quietModeCheckbox.checked;
   updateDisplay(statusMessage.textContent);
 });
+
