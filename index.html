@@ -47,7 +47,10 @@
     </section>
 
     <label class="quiet-toggle"><input type="checkbox" id="quiet-mode"> Quiet Mode <span>Let the progress do the talking.</span></label>
-    <div id="quiet-progress" class="quiet-progress" hidden aria-label="Gently heating the water"><span></span><span></span><span></span></div>
+    <div id="quiet-progress" class="quiet-progress" hidden>
+      <div class="quiet-progress-label"><span>Warming quietly…</span><span id="quiet-percent">0%</span></div>
+      <div id="quiet-meter" class="quiet-track" role="progressbar" aria-label="Progress from 20°C to boiling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="quiet-fill"></div></div>
+    </div>
     <div class="controls" aria-label="Kettle controls">
       <button id="add-water" class="secondary">Add / Replace Water</button>
       <button id="start" class="primary">Start</button>
@@ -57,3 +60,4 @@
   </main>
 </body>
 </html>
+
