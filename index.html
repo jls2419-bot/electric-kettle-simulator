@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Electric Kettle Simulator</title>
+  <title>The Impatient Kettle</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
   <main class="simulator" data-state="empty">
     <header>
       <p class="eyebrow">A LITTLE EXPERIMENT</p>
-      <h1>Electric kettle</h1>
+      <h1>The Impatient Kettle</h1>
       <p>Add water, turn up the heat, and watch the state change.</p>
     </header>
 
@@ -46,9 +46,11 @@
       </div>
     </section>
 
+    <label class="quiet-toggle"><input type="checkbox" id="quiet-mode"> Quiet Mode <span>Let the progress do the talking.</span></label>
+    <div id="quiet-progress" class="quiet-progress" hidden aria-label="Gently heating the water"><span></span><span></span><span></span></div>
     <div class="controls" aria-label="Kettle controls">
       <button id="add-water" class="secondary">Add / Replace Water</button>
-      <button id="start" class="primary">Start <span aria-hidden="true">↗</span></button>
+      <button id="start" class="primary">Start</button>
       <button id="stop" class="secondary">Stop</button>
     </div>
     <footer><span class="dot"></span> Simulation speed: +5°C every second <span>20 → 100°C in 16 seconds</span></footer>
